@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "krylov-sqd-spin"
+version = "0.1.0"
+description = "Noise-Resilient Quantum Subspace Diagonalization Suite (QKD + SQD + ZNE + Readout Mitigation) for Silicon Spin-Qubit Architectures"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Christian Samorodov" }
+]
+keywords = [
+    "quantum-computing",
+    "quantum-krylov-diagonalization",
+    "sample-based-quantum-diagonalization",
+    "zero-noise-extrapolation",
+    "error-mitigation",
+    "spin-qubits",
+    "open-quantum-systems",
+]
+dependencies = [
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "matplotlib>=3.6.0",
+]
+
+[project.optional-dependencies]
+qiskit = [
+    "qiskit>=1.0.0",
+    "qiskit-aer>=0.14.0",
+    "qiskit-algorithms>=0.3.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--doctest-modules -v"
